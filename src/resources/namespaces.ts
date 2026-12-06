@@ -117,6 +117,17 @@ export class Namespace extends APIResource {
   }
 
   /**
+   * Optimize a namespace for a read-only workload.
+   */
+  readOnlyOptimize(
+    params: NamespaceReadOnlyOptimizeParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<ReadOnlyOptimizeResponse> {
+    const { namespace = this._client.defaultNamespace } = params ?? {};
+    return this._client.post(path`/v2/namespaces/${namespace}/read_only_optimize`, options);
+  }
+
+  /**
    * Evaluate recall.
    */
   recall(
@@ -1042,6 +1053,24 @@ export interface QueryPerformance {
    * The number of tokens embedded. Only set when using a native embedding model.
    */
   embedding_tokens?: number;
+}
+
+/**
+ * The response to a successful read-only optimize request.
+ */
+export interface ReadOnlyOptimizeResponse {
+  /**
+   * The billing information for a write request.
+   */
+  billing: WriteBilling;
+
+  /**
+   * `OK` if the namespace is optimized for a read-only workload, or `ACCEPTED` if
+   * the optimization is in progress.
+   */
+  status: 'OK' | 'ACCEPTED';
+
+  message?: string;
 }
 
 /**
@@ -2053,6 +2082,13 @@ export namespace NamespaceQueryParams {
   }
 }
 
+export interface NamespaceReadOnlyOptimizeParams {
+  /**
+   * The name of the namespace.
+   */
+  namespace?: string;
+}
+
 export interface NamespaceRecallParams {
   /**
    * Path param: The name of the namespace.
@@ -2340,6 +2376,7 @@ export declare namespace Namespaces {
     type PinningConfig as PinningConfig,
     type QueryBilling as QueryBilling,
     type QueryPerformance as QueryPerformance,
+    type ReadOnlyOptimizeResponse as ReadOnlyOptimizeResponse,
     type RerankLimit as RerankLimit,
     type RerankModelParams as RerankModelParams,
     type Row as Row,
@@ -2374,6 +2411,7 @@ export declare namespace Namespaces {
     type NamespaceMultiQueryParams as NamespaceMultiQueryParams,
     type NamespacePollCopyFromParams as NamespacePollCopyFromParams,
     type NamespaceQueryParams as NamespaceQueryParams,
+    type NamespaceReadOnlyOptimizeParams as NamespaceReadOnlyOptimizeParams,
     type NamespaceRecallParams as NamespaceRecallParams,
     type NamespaceSchemaParams as NamespaceSchemaParams,
     type NamespaceStartCopyFromParams as NamespaceStartCopyFromParams,
