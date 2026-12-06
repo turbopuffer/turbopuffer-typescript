@@ -40,6 +40,7 @@ export {
   type QueryPerformance,
   type ReadOnlyOptimizeResponse,
   type RerankLimit,
+  type RerankModelParams,
   type Row,
   type RrfParams,
   type SaturateParams,

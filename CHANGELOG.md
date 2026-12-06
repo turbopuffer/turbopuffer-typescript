@@ -1,5 +1,50 @@
 # Changelog
 
+## [2.14.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.13.0...v2.14.0) (2026-10-29)
+
+
+### Features
+
+* Respect Node's env proxy settings in the Node transport ([#246](https://github.com/turbopuffer/turbopuffer-typescript/issues/246)) ([a1ad4ea](https://github.com/turbopuffer/turbopuffer-typescript/commit/a1ad4eafbcf477061155fc0ed60f72ca1810d619))
+
+## [2.13.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.12.0...v2.13.0) (2026-10-28)
+
+
+### Features
+
+* openapi: add encryption_context to customer-managed encryption ([71984a1](https://github.com/turbopuffer/turbopuffer-typescript/commit/71984a1b83570e9aa0af29891788cadd68998cad))
+* Send client-generated request IDs ([#242](https://github.com/turbopuffer/turbopuffer-typescript/issues/242)) ([cbda15d](https://github.com/turbopuffer/turbopuffer-typescript/commit/cbda15dd29a72cea9429b16ab32a77905275390e))
+* spec: split query consistency into strong and eventual variants ([fecfa07](https://github.com/turbopuffer/turbopuffer-typescript/commit/fecfa0742a620c623a00d05da799ab0d3f6125f2))
+* tpuf-engine: add max_staleness_seconds to eventual consistency ([5e0d5f5](https://github.com/turbopuffer/turbopuffer-typescript/commit/5e0d5f598cfd43e585b287da96d9660123e18343))
+
+
+### Chores
+
+* keep custom code out of spec-driven generated files ([#245](https://github.com/turbopuffer/turbopuffer-typescript/issues/245)) ([186f352](https://github.com/turbopuffer/turbopuffer-typescript/commit/186f352adfc649977a5dcb9f3bc2e870c56c8890))
+
+## [2.12.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.11.1...v2.12.0) (2026-10-20)
+
+
+### Features
+
+* Listen via request observer and send client telemetry ([ab5b897](https://github.com/turbopuffer/turbopuffer-typescript/commit/ab5b897bf4c1a5f6bfcc3f6b6bbb584e828fc899))
+* OpenAPI: Add missing descriptions to prettify docblocks in output SDKs ([d994ac4](https://github.com/turbopuffer/turbopuffer-typescript/commit/d994ac44ae93a25347aaed0c4e62da60e7fc3f3b))
+
+## [2.11.1](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.11.0...v2.11.1) (2026-10-13)
+
+
+### Chores
+
+* regenerate SDK ([998b8cf](https://github.com/turbopuffer/turbopuffer-typescript/commit/998b8cf6fe48edfe34aa988d10efbcb0a02883fe))
+
+## [2.11.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.10.0...v2.11.0) (2026-10-08)
+
+
+### Features
+
+* embedding: openapi embedding stats ([357421b](https://github.com/turbopuffer/turbopuffer-typescript/commit/357421b75c2c29ae261b06f72efb2066bdacd841))
+* metadata: expose unindexed_rows in index status ([6d8c4ce](https://github.com/turbopuffer/turbopuffer-typescript/commit/6d8c4cec94573446e74e9b71d63a8a5163de3d65))
+
 ## [2.10.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.9.0...v2.10.0) (2026-10-07)
 
 
