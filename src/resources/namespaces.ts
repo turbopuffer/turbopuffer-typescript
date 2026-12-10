@@ -1103,6 +1103,15 @@ export interface Row {
  */
 export interface RrfParams {
   /**
+   * Attributes to fuse rows by instead of document `id`. Every subquery must include
+   * these attributes in `include_attributes`. Each subquery contributes at most once
+   * per merge key, keeping the row with the highest single-subquery RRF
+   * contribution. Rows with a `null` value for any `merge_by` attribute fall back to
+   * merging by their own `id`.
+   */
+  merge_by?: Array<string>;
+
+  /**
    * RRF rank constant (`k`). Must be greater than zero. Defaults to `60`.
    */
   rank_constant?: number;
