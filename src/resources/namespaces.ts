@@ -441,6 +441,11 @@ export namespace CopyFromNamespaceOperation {
      * format may change.
      */
     progress?: string;
+
+    /**
+     * Percentage of work completed. May be absent.
+     */
+    progress_percent?: number;
   }
 
   /**
