@@ -426,6 +426,18 @@ export namespace CopyFromNamespaceOperation {
      * format may change.
      */
     progress?: string;
+
+    /**
+     * Percentage of work completed. May be absent.
+     */
+    progress_percent?: number;
+
+    /**
+     * Maps each stage name to its percentage of work completed. The server emits
+     * stages in execution order. Some JSON clients may not preserve this order. May be
+     * present without progress_percent.
+     */
+    progress_stages?: { [key: string]: number };
   }
 
   /**
