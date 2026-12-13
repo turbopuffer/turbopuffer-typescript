@@ -68,7 +68,7 @@ export class Namespace extends APIResource {
 
   /**
    * List running and recently finished asynchronous operations in a namespace,
-   * oldest start time first. Requires an API key with admin permissions. Poll an
+   * ordered by start time. Requires an API key with admin permissions. Poll an
    * individual operation by token for progress and results.
    */
   listOperations(
@@ -1007,7 +1007,7 @@ export interface OperationSummary {
   start_time: string;
 
   /**
-   * The last recorded status. Finished operations can have succeeded or failed.
+   * The last recorded status. Finished operations may have succeeded or failed.
    */
   status: 'running' | 'finished';
 
