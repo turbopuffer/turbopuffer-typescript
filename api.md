@@ -45,6 +45,7 @@ Types:
 - <code><a href="./src/resources/namespaces.ts">NamespaceMetadata</a></code>
 - <code><a href="./src/resources/namespaces.ts">NamespaceMetadataPatch</a></code>
 - <code><a href="./src/resources/namespaces.ts">OperationError</a></code>
+- <code><a href="./src/resources/namespaces.ts">OperationSummary</a></code>
 - <code><a href="./src/resources/namespaces.ts">PinningConfig</a></code>
 - <code><a href="./src/resources/namespaces.ts">QueryBilling</a></code>
 - <code><a href="./src/resources/namespaces.ts">QueryPerformance</a></code>
@@ -81,6 +82,7 @@ Methods:
 - <code title="delete /v2/namespaces/{namespace}">client.namespaces.<a href="./src/resources/namespaces.ts">deleteAll</a>({ ...params }) -> NamespaceDeleteAllResponse</code>
 - <code title="post /v2/namespaces/{namespace}/explain_query">client.namespaces.<a href="./src/resources/namespaces.ts">explainQuery</a>({ ...params }) -> NamespaceExplainQueryResponse</code>
 - <code title="get /v1/namespaces/{namespace}/hint_cache_warm">client.namespaces.<a href="./src/resources/namespaces.ts">hintCacheWarm</a>({ ...params }) -> NamespaceHintCacheWarmResponse</code>
+- <code title="get /v1/namespaces/{namespace}/operations">client.namespaces.<a href="./src/resources/namespaces.ts">listOperations</a>({ ...params }) -> OperationSummariesOperationPage</code>
 - <code title="get /v2/namespaces/{namespace}/metadata">client.namespaces.<a href="./src/resources/namespaces.ts">metadata</a>({ ...params }) -> NamespaceMetadata</code>
 - <code title="post /v2/namespaces/{namespace}/query?stainless_overload=multiQuery">client.namespaces.<a href="./src/resources/namespaces.ts">multiQuery</a>({ ...params }) -> NamespaceMultiQueryResponse</code>
 - <code title="get /v1/namespaces/{namespace}/operations/{token}?stainless_overload=pollCopyFrom">client.namespaces.<a href="./src/resources/namespaces.ts">pollCopyFrom</a>(token, { ...params }) -> CopyFromNamespaceOperation</code>
