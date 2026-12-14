@@ -194,7 +194,7 @@ export class Namespace extends APIResource {
    * Create, update, or delete documents. See https://turbopuffer.com/docs/write.
    */
   write(
-    params: NamespaceWriteParams | null | undefined = {},
+    params: WriteParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<NamespaceWriteResponse> {
     const { namespace = this._client.defaultNamespace, ...body } = params ?? {};
@@ -2517,3 +2517,4 @@ export declare namespace Namespaces {
 import type { AggregateBy, Expr, Filter, GroupBy, RankBy, RerankBy } from './custom';
 import type { ClientPerformance } from '../internal/custom/performance';
 import { NotFoundError } from '../error';
+import type { WriteParams } from '../internal/custom/vectors';

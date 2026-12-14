@@ -115,6 +115,7 @@ import {
 import { isEmptyObj } from './internal/utils/values';
 import { compress } from './internal/custom/compress';
 import * as RespondAsync from './internal/custom/respond-async';
+import * as Vectors from './internal/custom/vectors';
 import { TurbopufferObserver, telemetryBuffer } from './internal/custom/telemetry';
 import { makeFetch } from '#fetch';
 
@@ -463,6 +464,7 @@ export class Turbopuffer {
    */
   protected async prepareOptions(options: FinalRequestOptions): Promise<void> {
     RespondAsync.prepareOptions(options);
+    Vectors.prepareOptions(options);
   }
 
   /**

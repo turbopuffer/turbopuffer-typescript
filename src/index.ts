@@ -24,3 +24,13 @@ export {
 
 // Re-export all resource types for convenient access (Filter, RankBy, Row, etc.)
 export * from './resources';
+export {
+  decodeVector,
+  encodeVector,
+  type TypedArrayVector,
+  type VectorDtype,
+  type VectorInput,
+  type WriteColumns,
+  type WriteParams,
+  type WriteRow,
+} from './internal/custom/vectors';
