@@ -810,9 +810,15 @@ export interface NamespaceMetadata {
   schema: { [key: string]: AttributeSchemaConfig };
 
   /**
-   * The timestamp when the namespace was last modified by a write operation.
+   * The timestamp of the last write or schema change to the namespace, whichever is
+   * later.
    */
   updated_at: string;
+
+  /**
+   * The timestamp of the last write to the namespace.
+   */
+  last_write_at?: string;
 
   /**
    * Configuration for namespace pinning, along with the current status of the pinned
@@ -2050,7 +2056,8 @@ export interface NamespaceRecallParams {
   include_ground_truth?: boolean;
 
   /**
-   * Body param: The number of searches to run.
+   * Body param: The number of searches to run. Ignored when `rank_by` is set, which
+   * runs one search.
    */
   num?: number;
 
