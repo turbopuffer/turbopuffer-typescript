@@ -316,7 +316,7 @@ export class Turbopuffer {
   }
 
   /**
-   * List namespaces.
+   * List namespaces. See https://turbopuffer.com/docs/namespaces.
    */
   namespaces(
     query: TopLevelAPI.NamespacesParams | null | undefined = {},
