@@ -22,6 +22,26 @@ export class Namespaces extends APIResource {
   }
 
   /**
+   * Request cancellation of an asynchronous copy. Only `copy_from_namespace`
+   * supports cancellation. Requires write access to the destination namespace. Poll
+   * with the same token to check the outcome. A cancelled copy has
+   * `result.error.status_code` set to 410. The copy can still succeed if it finishes
+   * before cancellation takes effect. Cancellation does not undo committed writes or
+   * their charges.
+   */
+  cancelCopyFrom(
+    token: string,
+    params: NamespaceCancelCopyFromParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<CopyFromNamespaceCancellation> {
+    const { namespace = this._client.defaultNamespace } = params ?? {};
+    return this._client.delete(
+      path`/v1/namespaces/${namespace}/operations/${token}?stainless_overload=cancelCopyFrom`,
+      options,
+    );
+  }
+
+  /**
    * Copy all documents from another namespace into this one.
    */
   copyFrom(params: NamespaceCopyFromParams, options?: RequestOptions): APIPromise<NamespaceCopyFromResponse> {
@@ -141,7 +161,7 @@ export class Namespaces extends APIResource {
   /**
    * Start copying all documents from another namespace into this one. Returns an
    * operation token without waiting for the copy to finish. Use the token to poll
-   * for progress and the result.
+   * for progress and the result or to request cancellation.
    */
   startCopyFrom(
     params: NamespaceStartCopyFromParams,
@@ -400,6 +420,35 @@ export interface ContainsAnyTokenFilterParams {
    * Whether to treat the last token in the query input as a literal prefix.
    */
   last_as_prefix?: boolean;
+}
+
+/**
+ * The response to a request to cancel a copy.
+ */
+export type CopyFromNamespaceCancellation =
+  | CopyFromNamespaceCancellation.Accepted
+  | CopyFromNamespaceCancellation.Finished;
+
+export namespace CopyFromNamespaceCancellation {
+  /**
+   * The cancellation request was accepted (HTTP 202).
+   */
+  export interface Accepted {
+    /**
+     * The original copy token. Use it to poll for the final result.
+     */
+    token: string;
+  }
+
+  /**
+   * The copy had already finished (HTTP 200).
+   */
+  export interface Finished {
+    /**
+     * The cancellation request had no effect.
+     */
+    status: 'OK';
+  }
 }
 
 /**
@@ -1634,6 +1683,13 @@ export interface NamespaceBranchFromParams {
   source_namespace: string;
 }
 
+export interface NamespaceCancelCopyFromParams {
+  /**
+   * The name of the namespace.
+   */
+  namespace?: string;
+}
+
 export interface NamespaceCopyFromParams {
   /**
    * Path param: The name of the namespace.
@@ -2295,6 +2351,7 @@ export declare namespace Namespaces {
     type Columns as Columns,
     type ContainsAllTokensFilterParams as ContainsAllTokensFilterParams,
     type ContainsAnyTokenFilterParams as ContainsAnyTokenFilterParams,
+    type CopyFromNamespaceCancellation as CopyFromNamespaceCancellation,
     type CopyFromNamespaceOperation as CopyFromNamespaceOperation,
     type CopyFromNamespaceOperationResult as CopyFromNamespaceOperationResult,
     type CopyFromNamespaceParams as CopyFromNamespaceParams,
@@ -2345,6 +2402,7 @@ export declare namespace Namespaces {
     type NamespaceUpdateSchemaResponse as NamespaceUpdateSchemaResponse,
     type NamespaceWriteResponse as NamespaceWriteResponse,
     type NamespaceBranchFromParams as NamespaceBranchFromParams,
+    type NamespaceCancelCopyFromParams as NamespaceCancelCopyFromParams,
     type NamespaceCopyFromParams as NamespaceCopyFromParams,
     type NamespaceDeleteAllParams as NamespaceDeleteAllParams,
     type NamespaceExplainQueryParams as NamespaceExplainQueryParams,
