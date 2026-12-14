@@ -968,6 +968,11 @@ export namespace OperationError {
      * The status of the request.
      */
     status: 'error';
+
+    /**
+     * A link to the docs page that explains the error. Only present on some errors.
+     */
+    help_url?: string;
   }
 }
 
