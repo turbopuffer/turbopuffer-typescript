@@ -2077,8 +2077,8 @@ export interface NamespaceRecallParams {
   include_ground_truth?: boolean;
 
   /**
-   * Body param: The number of searches to run. Ignored when `rank_by` is set, which
-   * runs one search.
+   * Body param: The number of searches to run. Defaults to 25 when `rank_by` is
+   * omitted. When `rank_by` is set, omit `num` or set it to 1.
    */
   num?: number;
 
