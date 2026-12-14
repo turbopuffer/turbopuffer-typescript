@@ -499,7 +499,11 @@ test('schema and metadata', async () => {
   const metadata = await ns.metadata();
   const { created_at, ...remainingMetadata } = metadata;
   expect(Date.parse(created_at)).toBeGreaterThan(Date.now() - 60_000);
-  expect(remainingMetadata).toEqual({
+  // Use `toMatchObject` (a recursive subset match) rather than `toEqual` so the
+  // test doesn't break whenever the API starts returning additional fields
+  // (e.g. per-index build progress under `index.ann`, whose status also
+  // depends on background indexing timing).
+  expect(remainingMetadata).toMatchObject({
     // Too little data to trigger indexing (which is what computes the
     // approximate size), so we expect an approximate size of 0.
     approx_logical_bytes: 0,
