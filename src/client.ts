@@ -16,7 +16,13 @@ import { stringifyQuery } from './internal/utils/query';
 import { VERSION } from './version';
 import * as Errors from './core/error';
 import * as Pagination from './core/pagination';
-import { AbstractPage, type NamespacePageParams, NamespacePageResponse } from './core/pagination';
+import {
+  AbstractPage,
+  type NamespacePageParams,
+  NamespacePageResponse,
+  type OperationPageParams,
+  OperationPageResponse,
+} from './core/pagination';
 import * as Uploads from './core/uploads';
 import * as API from './resources/index';
 import * as TopLevelAPI from './resources/top-level';
@@ -63,6 +69,7 @@ import {
   NamespaceExplainQueryResponse,
   NamespaceHintCacheWarmParams,
   NamespaceHintCacheWarmResponse,
+  NamespaceListOperationsParams,
   NamespaceMetadata,
   NamespaceMetadataParams,
   NamespaceMetadataPatch,
@@ -84,6 +91,8 @@ import {
   NamespaceWriteResponse,
   Namespaces,
   OperationError,
+  OperationSummariesOperationPage,
+  OperationSummary,
   PinningConfig,
   QueryBilling,
   QueryPerformance,
@@ -914,6 +923,12 @@ export declare namespace Turbopuffer {
     type NamespacePageResponse as NamespacePageResponse,
   };
 
+  export import OperationPage = Pagination.OperationPage;
+  export {
+    type OperationPageParams as OperationPageParams,
+    type OperationPageResponse as OperationPageResponse,
+  };
+
   export {
     type NamespaceSummary as NamespaceSummary,
     type NamespaceSummariesNamespacePage as NamespaceSummariesNamespacePage,
@@ -955,6 +970,7 @@ export declare namespace Turbopuffer {
     type NamespaceMetadata as NamespaceMetadata,
     type NamespaceMetadataPatch as NamespaceMetadataPatch,
     type OperationError as OperationError,
+    type OperationSummary as OperationSummary,
     type PinningConfig as PinningConfig,
     type QueryBilling as QueryBilling,
     type QueryPerformance as QueryPerformance,
@@ -983,11 +999,13 @@ export declare namespace Turbopuffer {
     type NamespaceStartCopyFromResponse as NamespaceStartCopyFromResponse,
     type NamespaceUpdateSchemaResponse as NamespaceUpdateSchemaResponse,
     type NamespaceWriteResponse as NamespaceWriteResponse,
+    type OperationSummariesOperationPage as OperationSummariesOperationPage,
     type NamespaceBranchFromParams as NamespaceBranchFromParams,
     type NamespaceCopyFromParams as NamespaceCopyFromParams,
     type NamespaceDeleteAllParams as NamespaceDeleteAllParams,
     type NamespaceExplainQueryParams as NamespaceExplainQueryParams,
     type NamespaceHintCacheWarmParams as NamespaceHintCacheWarmParams,
+    type NamespaceListOperationsParams as NamespaceListOperationsParams,
     type NamespaceMetadataParams as NamespaceMetadataParams,
     type NamespaceMultiQueryParams as NamespaceMultiQueryParams,
     type NamespacePollCopyFromParams as NamespacePollCopyFromParams,
