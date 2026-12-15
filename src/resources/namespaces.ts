@@ -9,7 +9,8 @@ import { path } from '../internal/utils/path';
 
 export class Namespace extends APIResource {
   /**
-   * Creates an instant, copy-on-write clone of a namespace.
+   * Create an instant, copy-on-write clone of a namespace. See
+   * https://turbopuffer.com/docs/branching.
    */
   branchFrom(
     params: NamespaceBranchFromParams,
@@ -23,7 +24,8 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Copy all documents from another namespace into this one.
+   * Copy all documents from another namespace into this one. See
+   * https://turbopuffer.com/docs/write#param-copy_from_namespace.
    */
   copyFrom(params: NamespaceCopyFromParams, options?: RequestOptions): APIPromise<NamespaceCopyFromResponse> {
     const { namespace = this._client.defaultNamespace, ...body } = params;
@@ -34,7 +36,8 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Delete namespace.
+   * Delete a namespace and all of its documents. This can't be undone. See
+   * https://turbopuffer.com/docs/delete-namespace.
    */
   deleteAll(
     params: NamespaceDeleteAllParams | null | undefined = {},
@@ -56,7 +59,8 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Signal turbopuffer to prepare for low-latency requests.
+   * Signal turbopuffer to prepare for low-latency requests. See
+   * https://turbopuffer.com/docs/warm-cache.
    */
   hintCacheWarm(
     params: NamespaceHintCacheWarmParams | null | undefined = {},
@@ -84,7 +88,7 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Get metadata about a namespace.
+   * Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
    */
   metadata(
     params: NamespaceMetadataParams | null | undefined = {},
@@ -95,7 +99,9 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Issue multiple concurrent queries filter or search documents.
+   * Run multiple queries against a namespace concurrently, such as for a hybrid
+   * search. Returns each query's results separately, or a single combined list when
+   * `rerank_by` is set. See https://turbopuffer.com/docs/query#multi-queries.
    */
   multiQuery(
     params: NamespaceMultiQueryParams,
@@ -109,7 +115,8 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Retrieve the current status of a copy operation.
+   * Retrieve the current status of a copy operation. See
+   * https://turbopuffer.com/docs/api-overview#asynchronous-requests.
    */
   pollCopyFrom(
     token: string,
@@ -124,7 +131,8 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Query, filter, full-text search and vector search documents.
+   * Query, filter, full-text search and vector search documents. See
+   * https://turbopuffer.com/docs/query.
    */
   query(
     params: NamespaceQueryParams | null | undefined = {},
@@ -135,7 +143,10 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Evaluate recall.
+   * Evaluate recall. Runs a sample of approximate nearest neighbor (ANN) searches
+   * alongside exhaustive searches for the same query vectors, and reports how many
+   * of the true nearest neighbors the ANN searches found. See
+   * https://turbopuffer.com/docs/recall.
    */
   recall(
     params: NamespaceRecallParams | null | undefined = {},
@@ -146,7 +157,7 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Get namespace schema.
+   * Get namespace schema. See https://turbopuffer.com/docs/schema.
    */
   schema(
     params: NamespaceSchemaParams | null | undefined = {},
@@ -159,7 +170,8 @@ export class Namespace extends APIResource {
   /**
    * Start copying all documents from another namespace into this one. Returns an
    * operation token without waiting for the copy to finish. Use the token to poll
-   * for progress and the result.
+   * for progress and the result. See
+   * https://turbopuffer.com/docs/api-overview#asynchronous-requests.
    */
   startCopyFrom(
     params: NamespaceStartCopyFromParams,
@@ -173,7 +185,8 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Update metadata configuration for a namespace.
+   * Update metadata configuration for a namespace. See
+   * https://turbopuffer.com/docs/metadata#change-metadata.
    */
   updateMetadata(
     params: NamespaceUpdateMetadataParams | null | undefined = {},
@@ -184,7 +197,8 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Update namespace schema.
+   * Update namespace schema. See
+   * https://turbopuffer.com/docs/schema#change-the-schema.
    */
   updateSchema(
     params: NamespaceUpdateSchemaParams | null | undefined = undefined,
@@ -195,7 +209,7 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * Create, update, or delete documents.
+   * Create, update, or delete documents. See https://turbopuffer.com/docs/write.
    */
   write(
     params: NamespaceWriteParams | null | undefined = {},
@@ -225,7 +239,8 @@ export class Namespace extends APIResource {
 export type OperationSummariesOperationPage = OperationPage<OperationSummary>;
 
 /**
- * A single aggregation group.
+ * A single aggregation group: the attributes of its group key, plus the computed
+ * value of each aggregation, keyed by its label.
  */
 export type AggregationGroup = { [key: string]: unknown };
 
@@ -384,7 +399,9 @@ export interface Bm25ClauseParams {
 }
 
 /**
- * The namespace to create an instant, copy-on-write clone of.
+ * Creates an instant, copy-on-write clone of another namespace. The destination
+ * namespace must be empty. After branching, writes to either namespace don't
+ * affect the other.
  */
 export type BranchFromNamespaceParams = string | BranchFromNamespaceParams.BranchFromNamespaceConfig;
 
@@ -411,7 +428,7 @@ export interface Columns {
   id: Array<ID>;
 
   /**
-   * The vector embeddings of the documents.
+   * The vector embeddings of the documents, one per document.
    */
   vector?: Array<Vector> | Array<number> | string;
 
@@ -495,6 +512,9 @@ export type CopyFromNamespaceOperationResult =
   | CopyFromNamespaceOperationResult.Error;
 
 export namespace CopyFromNamespaceOperationResult {
+  /**
+   * The copy succeeded.
+   */
   export interface Success {
     /**
      * The copy succeeded, with the result of its write.
@@ -502,6 +522,9 @@ export namespace CopyFromNamespaceOperationResult {
     success: NamespacesAPI.WriteResult;
   }
 
+  /**
+   * The copy failed.
+   */
   export interface Error {
     /**
      * The copy failed, with its error.
@@ -511,7 +534,10 @@ export namespace CopyFromNamespaceOperationResult {
 }
 
 /**
- * The namespace to copy documents from.
+ * Copies all documents from another namespace into this one. The destination
+ * namespace must be empty. Either the name of a namespace in the same organization
+ * and region, or a configuration object to copy from another organization or
+ * region.
  */
 export type CopyFromNamespaceParams = string | CopyFromNamespaceParams.CopyFromNamespaceConfig;
 
@@ -526,12 +552,14 @@ export namespace CopyFromNamespaceParams {
     source_namespace: string;
 
     /**
-     * (Optional) An API key for the organization containing the source namespace
+     * (Optional) An API key for the organization containing the source namespace. Omit
+     * to copy from the same organization.
      */
     source_api_key?: string;
 
     /**
-     * (Optional) The region of the source namespace.
+     * (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit to
+     * copy from the same region.
      */
     source_region?: string;
   }
@@ -664,8 +692,8 @@ export interface FullTextSearchConfig {
   stemming?: boolean;
 
   /**
-   * The tokenizer to use for full-text search on an attribute. Defaults to
-   * `word_v4`.
+   * The tokenizer to use for full-text search on an attribute. Defaults to `word_v4`
+   * for new namespaces.
    */
   tokenizer?: Tokenizer;
 }
@@ -741,6 +769,11 @@ export type HighlightFragmentBy = 'none' | 'sentence' | 'paragraph' | 'word';
 
 /**
  * The units to report highlighted fragment offsets in.
+ *
+ * - `utf-8` - Offsets in UTF-8 bytes. Matches strings in Rust and Go.
+ * - `utf-16` - Offsets in UTF-16 code units. Matches strings in JavaScript and
+ *   Java.
+ * - `codepoints` - Offsets in Unicode code points. Matches strings in Python.
  */
 export type HighlightOffsetUnits = 'utf-8' | 'utf-16' | 'codepoints';
 
@@ -812,7 +845,8 @@ export namespace Limit {
 }
 
 /**
- * Metadata about a namespace.
+ * Metadata about a namespace: its schema, size, timestamps, index status, and
+ * configuration.
  */
 export interface NamespaceMetadata {
   /**
@@ -846,9 +880,15 @@ export interface NamespaceMetadata {
   schema: { [key: string]: AttributeSchemaConfig };
 
   /**
-   * The timestamp when the namespace was last modified by a write operation.
+   * The timestamp of the last write or schema change to the namespace, whichever is
+   * later.
    */
   updated_at: string;
+
+  /**
+   * The timestamp of the last write to the namespace.
+   */
+  last_write_at?: string;
 
   /**
    * Configuration for namespace pinning, along with the current status of the pinned
@@ -1052,7 +1092,7 @@ export interface QueryBilling {
  */
 export interface QueryPerformance {
   /**
-   * the approximate number of documents in the namespace.
+   * The approximate number of documents in the namespace.
    */
   approx_namespace_size: number;
 
@@ -1150,7 +1190,7 @@ export interface Row {
 }
 
 /**
- * Configuration options for RRF.
+ * Configuration options for reciprocal rank fusion (RRF).
  */
 export interface RrfParams {
   /**
@@ -1200,10 +1240,36 @@ export interface ShardingConfig {
 export type SparseDistanceMetric = 'dot_product';
 
 /**
- * The tokenizer to use for full-text search on an attribute. Defaults to
- * `word_v4`.
+ * The tokenizer to use for full-text search on an attribute. Defaults to `word_v4`
+ * for new namespaces.
+ *
+ * - `pre_tokenized_array` - Tokenize text yourself. Only valid on `[]string`
+ *   attributes, where each string is one token.
+ * - `word_v0` - Like `word_v1`, but discards emoji.
+ * - `word_v1` - Like `word_v2`, but treats ideographic characters as alphanumeric
+ *   and classifies characters by Unicode v10.0.
+ * - `word_v2` - Forms tokens from ideographic characters, runs of alphanumeric
+ *   characters, and emoji, classified by Unicode v16.0.
+ * - `word_v3` - Splits words using Unicode text segmentation rules (UAX
+ * - `word_v4` - Like `word_v3`, but faster and with fixes for some edge cases. The
+ *   default for new namespaces.
+ * - `whitespace` - Splits text on whitespace, keeping punctuation in tokens.
+ *   Doesn't support `stemming` or `remove_stopwords`.
+ * - `smartcn` - Dictionary-based segmentation for Chinese.
+ * - `kuromoji` - Dictionary-based segmentation for Japanese.
+ * - `nori` - Dictionary-based segmentation for Korean.
  */
-export type Tokenizer = 'pre_tokenized_array' | 'word_v0' | 'word_v1' | 'word_v2' | 'word_v3' | 'word_v4';
+export type Tokenizer =
+  | 'pre_tokenized_array'
+  | 'word_v0'
+  | 'word_v1'
+  | 'word_v2'
+  | 'word_v3'
+  | 'word_v4'
+  | 'whitespace'
+  | 'smartcn'
+  | 'kuromoji'
+  | 'nori';
 
 /**
  * A vector embedding associated with a document.
@@ -1211,7 +1277,11 @@ export type Tokenizer = 'pre_tokenized_array' | 'word_v0' | 'word_v1' | 'word_v2
 export type Vector = Array<number> | string;
 
 /**
- * The encoding to use for vectors in the response.
+ * The encoding to use for vectors in the response. Defaults to `float`.
+ *
+ * - `float` - Return vectors as arrays of numbers.
+ * - `base64` - Return vectors as base64-encoded strings of the vector serialized
+ *   as little-endian float32.
  */
 export type VectorEncoding = 'float' | 'base64';
 
@@ -1519,8 +1589,16 @@ export namespace NamespaceMultiQueryResponse {
    * key and the value of each aggregation.
    */
   export interface Result {
+    /**
+     * One object per group, sorted by group key. Only present when both `aggregate_by`
+     * and `group_by` are set.
+     */
     aggregation_groups?: Array<NamespacesAPI.AggregationGroup>;
 
+    /**
+     * Maps the label of each aggregation in `aggregate_by` to its computed value. Only
+     * present when `aggregate_by` is set without `group_by`.
+     */
     aggregations?: { [key: string]: unknown };
 
     /**
@@ -1548,8 +1626,16 @@ export interface NamespaceQueryResponse {
    */
   performance: QueryPerformance & ClientPerformance;
 
+  /**
+   * One object per group, sorted by group key. Only present when both `aggregate_by`
+   * and `group_by` are set.
+   */
   aggregation_groups?: Array<AggregationGroup>;
 
+  /**
+   * Maps the label of each aggregation in `aggregate_by` to its computed value. Only
+   * present when `aggregate_by` is set without `group_by`.
+   */
   aggregations?: { [key: string]: unknown };
 
   /**
@@ -1560,7 +1646,7 @@ export interface NamespaceQueryResponse {
 }
 
 /**
- * The response to a successful cache warm request.
+ * The response to a successful recall evaluation.
  */
 export interface NamespaceRecallResponse {
   /**
@@ -1725,12 +1811,13 @@ export interface NamespaceCopyFromParams {
 
   /**
    * Body param: (Optional) An API key for the organization containing the source
-   * namespace
+   * namespace. Omit to copy from the same organization.
    */
   source_api_key?: string;
 
   /**
-   * Body param: (Optional) The region of the source namespace.
+   * Body param: (Optional) The region of the source namespace, e.g. `aws-us-east-1`.
+   * Omit to copy from the same region.
    */
   source_region?: string;
 }
@@ -1795,7 +1882,9 @@ export interface NamespaceExplainQueryParams {
   include_attributes?: IncludeAttributes;
 
   /**
-   * Body param: Limits the documents returned by a query.
+   * Body param: Limits the documents returned. Either a total, or an object that can
+   * also limit how many documents share the same attribute values. With a model
+   * `rerank_by`, sets how many candidates to retrieve before reranking.
    */
   limit?: number | Limit;
 
@@ -1811,12 +1900,13 @@ export interface NamespaceExplainQueryParams {
   rank_by?: RankBy;
 
   /**
-   * Body param: The number of results to return.
+   * Body param: Alias for `limit.total`. The number of results to return.
    */
   top_k?: number;
 
   /**
-   * Body param: The encoding to use for vectors in the response.
+   * Body param: The encoding to use for vectors in the response. Defaults to
+   * `float`.
    */
   vector_encoding?: VectorEncoding;
 }
@@ -1878,7 +1968,8 @@ export interface NamespaceMultiQueryParams {
   namespace?: string;
 
   /**
-   * Body param
+   * Body param: The queries to run. Each query has the same parameters as a single
+   * query.
    */
   queries: Array<NamespaceMultiQueryParams.Query>;
 
@@ -1905,7 +1996,8 @@ export interface NamespaceMultiQueryParams {
   rerank_by?: RerankBy;
 
   /**
-   * Body param: The encoding to use for vectors in the response.
+   * Body param: The encoding to use for vectors in the response. Defaults to
+   * `float`.
    */
   vector_encoding?: VectorEncoding;
 }
@@ -1957,7 +2049,9 @@ export namespace NamespaceMultiQueryParams {
     include_attributes?: NamespacesAPI.IncludeAttributes;
 
     /**
-     * Limits the documents returned by a query.
+     * Limits the documents returned. Either a total, or an object that can also limit
+     * how many documents share the same attribute values. With a model `rerank_by`,
+     * sets how many candidates to retrieve before reranking.
      */
     limit?: number | NamespacesAPI.Limit;
 
@@ -1973,7 +2067,7 @@ export namespace NamespaceMultiQueryParams {
     rank_by?: RankBy;
 
     /**
-     * The number of results to return.
+     * Alias for `limit.total`. The number of results to return.
      */
     top_k?: number;
   }
@@ -2061,7 +2155,9 @@ export interface NamespaceQueryParams {
   include_attributes?: IncludeAttributes;
 
   /**
-   * Body param: Limits the documents returned by a query.
+   * Body param: Limits the documents returned. Either a total, or an object that can
+   * also limit how many documents share the same attribute values. With a model
+   * `rerank_by`, sets how many candidates to retrieve before reranking.
    */
   limit?: number | Limit;
 
@@ -2082,12 +2178,13 @@ export interface NamespaceQueryParams {
   rerank_by?: RerankModelParams;
 
   /**
-   * Body param: The number of results to return.
+   * Body param: Alias for `limit.total`. The number of results to return.
    */
   top_k?: number;
 
   /**
-   * Body param: The encoding to use for vectors in the response.
+   * Body param: The encoding to use for vectors in the response. Defaults to
+   * `float`.
    */
   vector_encoding?: VectorEncoding;
 }
@@ -2134,7 +2231,8 @@ export interface NamespaceRecallParams {
   include_ground_truth?: boolean;
 
   /**
-   * Body param: The number of searches to run.
+   * Body param: The number of searches to run. Defaults to 25 when `rank_by` is
+   * omitted. When `rank_by` is set, omit `num` or set it to 1.
    */
   num?: number;
 
@@ -2176,12 +2274,13 @@ export interface NamespaceStartCopyFromParams {
 
   /**
    * Body param: (Optional) An API key for the organization containing the source
-   * namespace
+   * namespace. Omit to copy from the same organization.
    */
   source_api_key?: string;
 
   /**
-   * Body param: (Optional) The region of the source namespace.
+   * Body param: (Optional) The region of the source namespace, e.g. `aws-us-east-1`.
+   * Omit to copy from the same region.
    */
   source_region?: string;
 }
@@ -2229,12 +2328,17 @@ export interface NamespaceWriteParams {
   namespace?: string;
 
   /**
-   * Body param: The namespace to create an instant, copy-on-write clone of.
+   * Body param: Creates an instant, copy-on-write clone of another namespace. The
+   * destination namespace must be empty. After branching, writes to either namespace
+   * don't affect the other.
    */
   branch_from_namespace?: BranchFromNamespaceParams;
 
   /**
-   * Body param: The namespace to copy documents from.
+   * Body param: Copies all documents from another namespace into this one. The
+   * destination namespace must be empty. Either the name of a namespace in the same
+   * organization and region, or a configuration object to copy from another
+   * organization or region.
    */
   copy_from_namespace?: CopyFromNamespaceParams;
 
@@ -2248,12 +2352,18 @@ export interface NamespaceWriteParams {
   create_namespace?: boolean;
 
   /**
-   * Body param: The filter specifying which documents to delete.
+   * Body param: Deletes every document that matches this filter. Uses the same
+   * syntax as `filters` in a query. Applied before any other write operations in the
+   * same request. `delete_condition` doesn't apply to it.
    */
   delete_by_filter?: Filter;
 
   /**
-   * Body param: Allow partial completion when filter matches too many documents.
+   * Body param: If `true`, a `delete_by_filter` that matches more than the maximum
+   * number of documents (see https://turbopuffer.com/docs/limits) deletes up to that
+   * maximum, and sets `rows_remaining` in the response if more documents may match.
+   * Repeat the request to delete the rest. If `false`, such a request fails and
+   * deletes nothing.
    */
   delete_by_filter_allow_partial?: boolean;
 
@@ -2264,13 +2374,15 @@ export interface NamespaceWriteParams {
   delete_condition?: Filter;
 
   /**
-   * Body param
+   * Body param: The IDs of documents to delete.
    */
   deletes?: Array<ID>;
 
   /**
-   * Body param: Disables write throttling (HTTP 429 responses) during high-volume
-   * ingestion.
+   * Body param: Disables write throttling (HTTP 429 responses) when a namespace's
+   * unindexed data exceeds its limit, such as during initial data loading or bulk
+   * updates. While over the limit, strongly consistent queries fail, so use eventual
+   * consistency instead, which searches only part of the unindexed data.
    */
   disable_backpressure?: boolean;
 
@@ -2286,18 +2398,24 @@ export interface NamespaceWriteParams {
 
   /**
    * Body param: Sets the attributes in `patch` on every document that matches
-   * `filters`.
+   * `filters`. Applied after `delete_by_filter` but before any other write
+   * operations in the same request.
    */
   patch_by_filter?: NamespaceWriteParams.PatchByFilter;
 
   /**
-   * Body param: Allow partial completion when filter matches too many documents.
+   * Body param: If `true`, a `patch_by_filter` that matches more than the maximum
+   * number of documents (see https://turbopuffer.com/docs/limits) patches up to that
+   * maximum, and sets `rows_remaining` in the response if more documents may match.
+   * Repeat the request to patch the rest. If `false`, such a request fails and
+   * patches nothing.
    */
   patch_by_filter_allow_partial?: boolean;
 
   /**
-   * Body param: A list of documents in columnar format. Each key is a column name,
-   * mapped to an array of values for that column.
+   * Body param: Documents to patch, in a columnar format. Like `upsert_columns`, but
+   * only the specified attributes are written. Patches to IDs that don't exist are
+   * ignored. Vector attributes and embedding sources can't be patched.
    */
   patch_columns?: Columns;
 
@@ -2308,7 +2426,9 @@ export interface NamespaceWriteParams {
   patch_condition?: Filter;
 
   /**
-   * Body param
+   * Body param: Documents to patch, in a row-based format. Like `upsert_rows`, but
+   * only the specified attributes are written. Patches to IDs that don't exist are
+   * ignored. Vector attributes and embedding sources can't be patched.
    */
   patch_rows?: Array<Row>;
 
@@ -2333,8 +2453,9 @@ export interface NamespaceWriteParams {
   sharding?: ShardingConfig;
 
   /**
-   * Body param: A list of documents in columnar format. Each key is a column name,
-   * mapped to an array of values for that column.
+   * Body param: Documents to upsert, in a columnar format. Existing documents with
+   * matching IDs are overwritten entirely. Use `patch_columns` to update only
+   * specific attributes.
    */
   upsert_columns?: Columns;
 
@@ -2346,14 +2467,19 @@ export interface NamespaceWriteParams {
   upsert_condition?: Filter;
 
   /**
-   * Body param
+   * Body param: Documents to upsert, in a row-based format. Each row has an `id` and
+   * any number of other attributes. Existing documents with matching IDs are
+   * overwritten entirely. Use `patch_rows` to update only specific attributes. If
+   * the namespace has vector attributes, every document must include all of them.
    */
   upsert_rows?: Array<Row>;
 }
 
 export namespace NamespaceWriteParams {
   /**
-   * Sets the attributes in `patch` on every document that matches `filters`.
+   * Sets the attributes in `patch` on every document that matches `filters`. Applied
+   * after `delete_by_filter` but before any other write operations in the same
+   * request.
    */
   export interface PatchByFilter {
     /**
@@ -2361,6 +2487,10 @@ export namespace NamespaceWriteParams {
      */
     filters: Filter;
 
+    /**
+     * The attributes to set on each matching document, mapped to their new values.
+     * Vector attributes and embedding sources can't be patched.
+     */
     patch: { [key: string]: unknown };
   }
 }
