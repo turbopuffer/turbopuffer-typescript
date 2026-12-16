@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.15.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.14.0...v2.15.0) (2026-12-15)
+
+
+### Features
+
+* send vectors as base64 on writes ([#250](https://github.com/turbopuffer/turbopuffer-typescript/issues/250)) ([3a91a66](https://github.com/turbopuffer/turbopuffer-typescript/commit/3a91a66149fbeda2a05f45df30324a4fca342814))
+* spec: add last_write_at, defaults, and the delete 404 ([0a7bd8f](https://github.com/turbopuffer/turbopuffer-typescript/commit/0a7bd8fa19ca3feb048f44079a5c19c99b6dfc38))
+* spec: fill in and fix OpenAPI descriptions, and lint for missing ones ([447f3a1](https://github.com/turbopuffer/turbopuffer-typescript/commit/447f3a108d528d3a5681f93e79d15432cff09299))
+
+
+### Bug Fixes
+
+* use subset match for metadata assertion in live test ([#249](https://github.com/turbopuffer/turbopuffer-typescript/issues/249)) ([7f7e3e3](https://github.com/turbopuffer/turbopuffer-typescript/commit/7f7e3e3e897f915811495e91f6d132bbcfbeb858))
+
+
+### Performance Improvements
+
+* gzip request bodies at level 1 ([#251](https://github.com/turbopuffer/turbopuffer-typescript/issues/251)) ([8a0c54b](https://github.com/turbopuffer/turbopuffer-typescript/commit/8a0c54b513c6f506ad67821263c607d08d9f40d1))
+
+
+### Chores
+
+* regenerate SDK ([1900671](https://github.com/turbopuffer/turbopuffer-typescript/commit/1900671a50dfbf73892726a6593061d2d6702344))
+
 ## [2.14.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.13.0...v2.14.0) (2026-10-29)
 
 
