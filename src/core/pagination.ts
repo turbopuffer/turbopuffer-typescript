@@ -156,3 +156,53 @@ export class NamespacePage<Item> extends AbstractPage<Item> implements Namespace
     };
   }
 }
+
+export interface OperationPageResponse<Item> {
+  operations: Array<Item>;
+
+  next_cursor: string;
+}
+
+export interface OperationPageParams {
+  cursor?: string;
+}
+
+/**
+ * Operation pagination.
+ */
+export class OperationPage<Item> extends AbstractPage<Item> implements OperationPageResponse<Item> {
+  operations: Array<Item>;
+
+  next_cursor: string;
+
+  constructor(
+    client: Turbopuffer,
+    response: Response,
+    body: OperationPageResponse<Item>,
+    options: FinalRequestOptions,
+  ) {
+    super(client, response, body, options);
+
+    this.operations = body.operations || [];
+    this.next_cursor = body.next_cursor || '';
+  }
+
+  getPaginatedItems(): Item[] {
+    return this.operations ?? [];
+  }
+
+  nextPageRequestOptions(): PageRequestOptions | null {
+    const cursor = this.next_cursor;
+    if (!cursor) {
+      return null;
+    }
+
+    return {
+      ...this.options,
+      query: {
+        ...maybeObj(this.options.query),
+        cursor,
+      },
+    };
+  }
+}

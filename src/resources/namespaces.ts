@@ -3,6 +3,7 @@
 import { APIResource } from '../core/resource';
 import * as NamespacesAPI from './namespaces';
 import { APIPromise } from '../core/api-promise';
+import { OperationPage, type OperationPageParams, PagePromise } from '../core/pagination';
 import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
 
@@ -94,6 +95,23 @@ export class Namespaces extends APIResource {
       body,
       ...options,
     });
+  }
+
+  /**
+   * List running and recently finished asynchronous operations in a namespace,
+   * ordered by start time. Requires an API key with admin permissions. Poll an
+   * individual operation by token for progress and results.
+   */
+  operations(
+    params: NamespaceOperationsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): PagePromise<OperationSummariesOperationPage, OperationSummary> {
+    const { namespace = this._client.defaultNamespace, ...query } = params ?? {};
+    return this._client.getAPIList(
+      path`/v1/namespaces/${namespace}/operations`,
+      OperationPage<OperationSummary>,
+      { query, ...options },
+    );
   }
 
   /**
@@ -201,6 +219,9 @@ export class Namespaces extends APIResource {
     return this._client.post(path`/v2/namespaces/${namespace}`, { body, maxRetries: 6, ...options });
   }
 }
+
+// Operation pagination.
+export type OperationSummariesOperationPage = OperationPage<OperationSummary>;
 
 /**
  * A single aggregation group: the attributes of its group key, plus the computed
@@ -999,6 +1020,36 @@ export namespace OperationError {
      */
     help_url?: string;
   }
+}
+
+/**
+ * A summary of an asynchronous operation in a namespace.
+ */
+export interface OperationSummary {
+  /**
+   * The token to use when polling the operation.
+   */
+  token: string;
+
+  /**
+   * The time at which the operation started.
+   */
+  start_time: string;
+
+  /**
+   * The last recorded status. Finished operations may have succeeded or failed.
+   */
+  status: 'running' | 'finished';
+
+  /**
+   * The kind of operation, such as copy_from_namespace or recall.
+   */
+  type: string;
+
+  /**
+   * The time at which the operation finished. Only present for finished operations.
+   */
+  finish_time?: string;
 }
 
 /**
@@ -2016,6 +2067,18 @@ export namespace NamespaceMultiQueryParams {
   }
 }
 
+export interface NamespaceOperationsParams extends OperationPageParams {
+  /**
+   * Path param: The name of the namespace.
+   */
+  namespace?: string;
+
+  /**
+   * Query param: The maximum number of operations to return per page.
+   */
+  page_size?: number;
+}
+
 export interface NamespacePollCopyFromParams {
   /**
    * The name of the namespace.
@@ -2451,6 +2514,7 @@ export declare namespace Namespaces {
     type NamespaceMetadata as NamespaceMetadata,
     type NamespaceMetadataPatch as NamespaceMetadataPatch,
     type OperationError as OperationError,
+    type OperationSummary as OperationSummary,
     type PinningConfig as PinningConfig,
     type QueryBilling as QueryBilling,
     type QueryPerformance as QueryPerformance,
@@ -2479,6 +2543,7 @@ export declare namespace Namespaces {
     type NamespaceStartCopyFromResponse as NamespaceStartCopyFromResponse,
     type NamespaceUpdateSchemaResponse as NamespaceUpdateSchemaResponse,
     type NamespaceWriteResponse as NamespaceWriteResponse,
+    type OperationSummariesOperationPage as OperationSummariesOperationPage,
     type NamespaceBranchFromParams as NamespaceBranchFromParams,
     type NamespaceCopyFromParams as NamespaceCopyFromParams,
     type NamespaceDeleteAllParams as NamespaceDeleteAllParams,
@@ -2486,6 +2551,7 @@ export declare namespace Namespaces {
     type NamespaceHintCacheWarmParams as NamespaceHintCacheWarmParams,
     type NamespaceMetadataParams as NamespaceMetadataParams,
     type NamespaceMultiQueryParams as NamespaceMultiQueryParams,
+    type NamespaceOperationsParams as NamespaceOperationsParams,
     type NamespacePollCopyFromParams as NamespacePollCopyFromParams,
     type NamespaceQueryParams as NamespaceQueryParams,
     type NamespaceRecallParams as NamespaceRecallParams,
