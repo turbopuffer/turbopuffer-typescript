@@ -184,6 +184,27 @@ describe('resource namespaces', () => {
   });
 
   // Mock server tests are disabled
+  test.skip('operations: only required params', async () => {
+    const responsePromise = client.namespaces.operations({ namespace: 'namespace' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('operations: required and optional params', async () => {
+    const response = await client.namespaces.operations({
+      namespace: 'namespace',
+      cursor: 'cursor',
+      page_size: 1,
+    });
+  });
+
+  // Mock server tests are disabled
   test.skip('pollCopyFrom: only required params', async () => {
     const responsePromise = client.namespaces.pollCopyFrom('token', { namespace: 'namespace' });
     const rawResponse = await responsePromise.asResponse();

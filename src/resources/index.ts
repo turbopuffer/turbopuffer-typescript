@@ -35,6 +35,7 @@ export {
   type NamespaceMetadata,
   type NamespaceMetadataPatch,
   type OperationError,
+  type OperationSummary,
   type PinningConfig,
   type QueryBilling,
   type QueryPerformance,
@@ -70,6 +71,7 @@ export {
   type NamespaceHintCacheWarmParams,
   type NamespaceMetadataParams,
   type NamespaceMultiQueryParams,
+  type NamespaceOperationsParams,
   type NamespacePollCopyFromParams,
   type NamespaceQueryParams,
   type NamespaceRecallParams,
@@ -78,6 +80,7 @@ export {
   type NamespaceUpdateMetadataParams,
   type NamespaceUpdateSchemaParams,
   type NamespaceWriteParams,
+  type OperationSummariesOperationPage,
 } from './namespaces';
 export {
   type NamespaceSummary,
