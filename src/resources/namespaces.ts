@@ -71,23 +71,6 @@ export class Namespace extends APIResource {
   }
 
   /**
-   * List running and recently finished asynchronous operations in a namespace,
-   * ordered by start time. Requires an API key with admin permissions. Poll an
-   * individual operation by token for progress and results.
-   */
-  listOperations(
-    params: NamespaceListOperationsParams | null | undefined = {},
-    options?: RequestOptions,
-  ): PagePromise<OperationSummariesOperationPage, OperationSummary> {
-    const { namespace = this._client.defaultNamespace, ...query } = params ?? {};
-    return this._client.getAPIList(
-      path`/v1/namespaces/${namespace}/operations`,
-      OperationPage<OperationSummary>,
-      { query, ...options },
-    );
-  }
-
-  /**
    * Get metadata about a namespace. See https://turbopuffer.com/docs/metadata.
    */
   metadata(
@@ -112,6 +95,23 @@ export class Namespace extends APIResource {
       body,
       ...options,
     });
+  }
+
+  /**
+   * List running and recently finished asynchronous operations in a namespace,
+   * ordered by start time. Requires an API key with admin permissions. Poll an
+   * individual operation by token for progress and results.
+   */
+  operations(
+    params: NamespaceOperationsParams | null | undefined = {},
+    options?: RequestOptions,
+  ): PagePromise<OperationSummariesOperationPage, OperationSummary> {
+    const { namespace = this._client.defaultNamespace, ...query } = params ?? {};
+    return this._client.getAPIList(
+      path`/v1/namespaces/${namespace}/operations`,
+      OperationPage<OperationSummary>,
+      { query, ...options },
+    );
   }
 
   /**
@@ -1947,18 +1947,6 @@ export interface NamespaceHintCacheWarmParams {
   namespace?: string;
 }
 
-export interface NamespaceListOperationsParams extends OperationPageParams {
-  /**
-   * Path param: The name of the namespace.
-   */
-  namespace?: string;
-
-  /**
-   * Query param: The maximum number of operations to return per page.
-   */
-  page_size?: number;
-}
-
 export interface NamespaceMetadataParams {
   /**
    * The name of the namespace.
@@ -2098,6 +2086,18 @@ export namespace NamespaceMultiQueryParams {
      */
     max_staleness_seconds?: number;
   }
+}
+
+export interface NamespaceOperationsParams extends OperationPageParams {
+  /**
+   * Path param: The name of the namespace.
+   */
+  namespace?: string;
+
+  /**
+   * Query param: The maximum number of operations to return per page.
+   */
+  page_size?: number;
 }
 
 export interface NamespacePollCopyFromParams {
@@ -2570,9 +2570,9 @@ export declare namespace Namespaces {
     type NamespaceDeleteAllParams as NamespaceDeleteAllParams,
     type NamespaceExplainQueryParams as NamespaceExplainQueryParams,
     type NamespaceHintCacheWarmParams as NamespaceHintCacheWarmParams,
-    type NamespaceListOperationsParams as NamespaceListOperationsParams,
     type NamespaceMetadataParams as NamespaceMetadataParams,
     type NamespaceMultiQueryParams as NamespaceMultiQueryParams,
+    type NamespaceOperationsParams as NamespaceOperationsParams,
     type NamespacePollCopyFromParams as NamespacePollCopyFromParams,
     type NamespaceQueryParams as NamespaceQueryParams,
     type NamespaceRecallParams as NamespaceRecallParams,

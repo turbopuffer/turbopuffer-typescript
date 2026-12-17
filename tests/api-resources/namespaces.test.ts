@@ -128,27 +128,6 @@ describe('resource namespaces', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('listOperations: only required params', async () => {
-    const responsePromise = client.namespaces.listOperations({ namespace: 'namespace' });
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
-  test.skip('listOperations: required and optional params', async () => {
-    const response = await client.namespaces.listOperations({
-      namespace: 'namespace',
-      cursor: 'cursor',
-      page_size: 1,
-    });
-  });
-
-  // Mock server tests are disabled
   test.skip('metadata: only required params', async () => {
     const responsePromise = client.namespaces.metadata({ namespace: 'namespace' });
     const rawResponse = await responsePromise.asResponse();
@@ -201,6 +180,27 @@ describe('resource namespaces', () => {
       offset: 0,
       rerank_by: {},
       vector_encoding: 'float',
+    });
+  });
+
+  // Mock server tests are disabled
+  test.skip('operations: only required params', async () => {
+    const responsePromise = client.namespaces.operations({ namespace: 'namespace' });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('operations: required and optional params', async () => {
+    const response = await client.namespaces.operations({
+      namespace: 'namespace',
+      cursor: 'cursor',
+      page_size: 1,
     });
   });
 

@@ -82,9 +82,9 @@ Methods:
 - <code title="delete /v2/namespaces/{namespace}">client.namespaces.<a href="./src/resources/namespaces.ts">deleteAll</a>({ ...params }) -> NamespaceDeleteAllResponse</code>
 - <code title="post /v2/namespaces/{namespace}/explain_query">client.namespaces.<a href="./src/resources/namespaces.ts">explainQuery</a>({ ...params }) -> NamespaceExplainQueryResponse</code>
 - <code title="get /v1/namespaces/{namespace}/hint_cache_warm">client.namespaces.<a href="./src/resources/namespaces.ts">hintCacheWarm</a>({ ...params }) -> NamespaceHintCacheWarmResponse</code>
-- <code title="get /v1/namespaces/{namespace}/operations">client.namespaces.<a href="./src/resources/namespaces.ts">listOperations</a>({ ...params }) -> OperationSummariesOperationPage</code>
 - <code title="get /v2/namespaces/{namespace}/metadata">client.namespaces.<a href="./src/resources/namespaces.ts">metadata</a>({ ...params }) -> NamespaceMetadata</code>
 - <code title="post /v2/namespaces/{namespace}/query?stainless_overload=multiQuery">client.namespaces.<a href="./src/resources/namespaces.ts">multiQuery</a>({ ...params }) -> NamespaceMultiQueryResponse</code>
+- <code title="get /v1/namespaces/{namespace}/operations">client.namespaces.<a href="./src/resources/namespaces.ts">operations</a>({ ...params }) -> OperationSummariesOperationPage</code>
 - <code title="get /v1/namespaces/{namespace}/operations/{token}?stainless_overload=pollCopyFrom">client.namespaces.<a href="./src/resources/namespaces.ts">pollCopyFrom</a>(token, { ...params }) -> CopyFromNamespaceOperation</code>
 - <code title="post /v2/namespaces/{namespace}/query">client.namespaces.<a href="./src/resources/namespaces.ts">query</a>({ ...params }) -> NamespaceQueryResponse</code>
 - <code title="post /v1/namespaces/{namespace}/_debug/recall">client.namespaces.<a href="./src/resources/namespaces.ts">recall</a>({ ...params }) -> NamespaceRecallResponse</code>
