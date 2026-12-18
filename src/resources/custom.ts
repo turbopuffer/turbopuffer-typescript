@@ -13,8 +13,27 @@ import { SaturateParams } from '../index';
 
 export type AggregateBy<T = Record<string, any>> =
   | ['Count']
-  | ['Sum', keyof T & string]
+  | ['Sum', AggregateExpr<T>]
+  | ['Avg', AggregateExpr<T>]
+  | ['Min', AggregateExpr<T>]
+  | ['Max', AggregateExpr<T>]
+  | ['ApproxPercentile', AggregateExpr<T>, number]
+  | ['Distinct', AggregateExpr<T>]
+  | ['CountDistinct', AggregateExpr<T>]
   | ['Count', keyof T & string];
+export type AggregateExpr<T = Record<string, any>> =
+  | (keyof T & string)
+  | ['DateTrunc', DateUnit<T>, AggregateExpr<T>]
+  | ['DatePart', DateUnit<T>, AggregateExpr<T>]
+  | ['Add', AggregateExprOperand<T>, AggregateExprOperand<T>]
+  | ['Sub', AggregateExprOperand<T>, AggregateExprOperand<T>]
+  | ['Mul', AggregateExprOperand<T>, AggregateExprOperand<T>]
+  | ['Div', AggregateExprOperand<T>, AggregateExprOperand<T>]
+  | ['Least', AggregateExprOperand<T>, AggregateExprOperand<T>]
+  | ['Greatest', AggregateExprOperand<T>, AggregateExprOperand<T>]
+  | ['Cast', NumericType<T>, AggregateExpr<T>];
+export type AggregateExprOperand<T = Record<string, any>> = AggregateExpr<T> | number;
+export type DateUnit<T = Record<string, any>> = 'second' | 'minute' | 'hour' | 'day';
 export type Expr<T = Record<string, any>> =
   | ExprRefNew<T>
   | ['Embed', string]
@@ -68,7 +87,8 @@ export type Filter<T = Record<string, any>> =
   | ['And', Filter<T>[]]
   | ['Or', Filter<T>[]];
 export type GroupBy<T = Record<string, any>> = string | Record<string, GroupByFunction<T>>;
-export type GroupByFunction<T = Record<string, any>> = ['ForEachUnique', keyof T & string];
+export type GroupByFunction<T = Record<string, any>> = ['ForEachUnique', keyof T & string] | AggregateExpr<T>;
+export type NumericType<T = Record<string, any>> = 'int' | 'uint' | 'float';
 export type RankBy<T = Record<string, any>> =
   | RankByAnn<T>
   | RankByAnnMulti<T>
