@@ -460,7 +460,8 @@ export namespace CopyFromNamespaceOperation {
     progress?: string;
 
     /**
-     * Percentage of work completed. May be absent.
+     * A best-effort estimation of the percentage of work completed, from 0 to 100. May
+     * not be present.
      */
     progress_percent?: number;
   }
