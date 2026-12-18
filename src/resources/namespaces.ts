@@ -1849,9 +1849,8 @@ export interface NamespaceExplainQueryParams {
   limit?: number | Limit;
 
   /**
-   * Body param: Maximum vector distance for returned results (inclusive). Documents
-   * with a distance greater than `max_distance` are excluded. Supported only in v2
-   * vector queries.
+   * Body param: Maximum vector distance for returned results (inclusive). Only for
+   * vector `rank_by`.
    */
   max_distance?: number;
 
@@ -2011,9 +2010,8 @@ export namespace NamespaceMultiQueryParams {
     limit?: number | NamespacesAPI.Limit;
 
     /**
-     * Maximum vector distance for returned results (inclusive). Documents with a
-     * distance greater than `max_distance` are excluded. Supported only in v2 vector
-     * queries.
+     * Maximum vector distance for returned results (inclusive). Only for vector
+     * `rank_by`.
      */
     max_distance?: number;
 
@@ -2124,9 +2122,8 @@ export interface NamespaceQueryParams {
   limit?: number | Limit;
 
   /**
-   * Body param: Maximum vector distance for returned results (inclusive). Documents
-   * with a distance greater than `max_distance` are excluded. Supported only in v2
-   * vector queries.
+   * Body param: Maximum vector distance for returned results (inclusive). Only for
+   * vector `rank_by`.
    */
   max_distance?: number;
 
