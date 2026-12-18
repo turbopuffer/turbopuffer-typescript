@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.16.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.15.0...v2.16.0) (2026-12-18)
+
+
+### Features
+
+* docs: add an error responses page ([0d1e307](https://github.com/turbopuffer/turbopuffer-typescript/commit/0d1e3076dca3a66eb1ae4f218a96870b8dcad69a))
+* tpuf-engine: report percentage progress in `copy_from_namespace` ([8a7e125](https://github.com/turbopuffer/turbopuffer-typescript/commit/8a7e1256a16abfae340cf6d0b744ce204ce26150))
+
 ## [2.15.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.14.0...v2.15.0) (2026-12-15)
 
 
