@@ -1828,6 +1828,13 @@ export interface NamespaceExplainQueryParams {
   limit?: number | Limit;
 
   /**
+   * Body param: Maximum vector distance for returned results (inclusive). Documents
+   * with a distance greater than `max_distance` are excluded. Supported only in v2
+   * vector queries.
+   */
+  max_distance?: number;
+
+  /**
    * Body param: Number of documents to skip before returning results. Supported only
    * in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
    */
@@ -1983,6 +1990,13 @@ export namespace NamespaceMultiQueryParams {
     limit?: number | NamespacesAPI.Limit;
 
     /**
+     * Maximum vector distance for returned results (inclusive). Documents with a
+     * distance greater than `max_distance` are excluded. Supported only in v2 vector
+     * queries.
+     */
+    max_distance?: number;
+
+    /**
      * Number of documents to skip before returning results. Supported only in v2
      * queries with an explicit `rank_by` and `top_k` or `limit`.
      */
@@ -2087,6 +2101,13 @@ export interface NamespaceQueryParams {
    * `rerank_by`, sets how many candidates to retrieve before reranking.
    */
   limit?: number | Limit;
+
+  /**
+   * Body param: Maximum vector distance for returned results (inclusive). Documents
+   * with a distance greater than `max_distance` are excluded. Supported only in v2
+   * vector queries.
+   */
+  max_distance?: number;
 
   /**
    * Body param: Number of documents to skip before returning results. Supported only
