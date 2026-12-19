@@ -24,6 +24,7 @@ Types:
 - <code><a href="./src/resources/namespaces.ts">Columns</a></code>
 - <code><a href="./src/resources/namespaces.ts">ContainsAllTokensFilterParams</a></code>
 - <code><a href="./src/resources/namespaces.ts">ContainsAnyTokenFilterParams</a></code>
+- <code><a href="./src/resources/namespaces.ts">CopyFromNamespaceCancellation</a></code>
 - <code><a href="./src/resources/namespaces.ts">CopyFromNamespaceOperation</a></code>
 - <code><a href="./src/resources/namespaces.ts">CopyFromNamespaceOperationResult</a></code>
 - <code><a href="./src/resources/namespaces.ts">CopyFromNamespaceParams</a></code>
@@ -77,6 +78,7 @@ Types:
 Methods:
 
 - <code title="post /v2/namespaces/{namespace}?stainless_overload=branchFrom">client.namespaces.<a href="./src/resources/namespaces.ts">branchFrom</a>({ ...params }) -> NamespaceBranchFromResponse</code>
+- <code title="delete /v1/namespaces/{namespace}/operations/{token}?stainless_overload=cancelCopyFrom">client.namespaces.<a href="./src/resources/namespaces.ts">cancelCopyFrom</a>(token, { ...params }) -> CopyFromNamespaceCancellation</code>
 - <code title="post /v2/namespaces/{namespace}?stainless_overload=copyFrom">client.namespaces.<a href="./src/resources/namespaces.ts">copyFrom</a>({ ...params }) -> NamespaceCopyFromResponse</code>
 - <code title="delete /v2/namespaces/{namespace}">client.namespaces.<a href="./src/resources/namespaces.ts">deleteAll</a>({ ...params }) -> NamespaceDeleteAllResponse</code>
 - <code title="post /v2/namespaces/{namespace}/explain_query">client.namespaces.<a href="./src/resources/namespaces.ts">explainQuery</a>({ ...params }) -> NamespaceExplainQueryResponse</code>
