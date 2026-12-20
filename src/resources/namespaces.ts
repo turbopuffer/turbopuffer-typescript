@@ -790,6 +790,12 @@ export interface Limit {
   total: number;
 
   /**
+   * Maximum vector distance for returned results (inclusive). Only for vector
+   * `rank_by`.
+   */
+  max_distance?: number;
+
+  /**
    * Limits the number of documents with the same value for a set of attributes (the
    * "limit key") that can appear in the results.
    */
