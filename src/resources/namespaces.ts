@@ -805,6 +805,12 @@ export interface Limit {
   total: number;
 
   /**
+   * Maximum vector distance for returned results (inclusive). Only for vector
+   * `rank_by`.
+   */
+  max_distance?: number;
+
+  /**
    * Limits the number of documents with the same value for a set of attributes (the
    * "limit key") that can appear in the results.
    */
@@ -1849,12 +1855,6 @@ export interface NamespaceExplainQueryParams {
   limit?: number | Limit;
 
   /**
-   * Body param: Maximum vector distance for returned results (inclusive). Only for
-   * vector `rank_by`.
-   */
-  max_distance?: number;
-
-  /**
    * Body param: Number of documents to skip before returning results. Supported only
    * in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
    */
@@ -2010,12 +2010,6 @@ export namespace NamespaceMultiQueryParams {
     limit?: number | NamespacesAPI.Limit;
 
     /**
-     * Maximum vector distance for returned results (inclusive). Only for vector
-     * `rank_by`.
-     */
-    max_distance?: number;
-
-    /**
      * Number of documents to skip before returning results. Supported only in v2
      * queries with an explicit `rank_by` and `top_k` or `limit`.
      */
@@ -2120,12 +2114,6 @@ export interface NamespaceQueryParams {
    * `rerank_by`, sets how many candidates to retrieve before reranking.
    */
   limit?: number | Limit;
-
-  /**
-   * Body param: Maximum vector distance for returned results (inclusive). Only for
-   * vector `rank_by`.
-   */
-  max_distance?: number;
 
   /**
    * Body param: Number of documents to skip before returning results. Supported only

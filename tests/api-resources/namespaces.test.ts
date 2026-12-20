@@ -103,7 +103,6 @@ describe('resource namespaces', () => {
       group_by: [{}],
       include_attributes: true,
       limit: 0,
-      max_distance: 0,
       offset: 0,
       rank_by: {},
       top_k: 0,
@@ -171,7 +170,6 @@ describe('resource namespaces', () => {
           group_by: [{}],
           include_attributes: true,
           limit: 0,
-          max_distance: 0,
           offset: 0,
           rank_by: {},
           top_k: 0,
@@ -227,7 +225,6 @@ describe('resource namespaces', () => {
       group_by: [{}],
       include_attributes: true,
       limit: 0,
-      max_distance: 0,
       offset: 0,
       rank_by: {},
       rerank_by: {
