@@ -1857,7 +1857,7 @@ export interface NamespaceExplainQueryParams {
   /**
    * Body param: Alias of `rank_by`. Only one of the two can be set.
    */
-  order_by?: unknown;
+  order_by?: RankBy;
 
   /**
    * Body param: How to rank the documents in the namespace.
@@ -2017,7 +2017,7 @@ export namespace NamespaceMultiQueryParams {
     /**
      * Alias of `rank_by`. Only one of the two can be set.
      */
-    order_by?: unknown;
+    order_by?: RankBy;
 
     /**
      * How to rank the documents in the namespace.
@@ -2128,7 +2128,7 @@ export interface NamespaceQueryParams {
   /**
    * Body param: Alias of `rank_by`. Only one of the two can be set.
    */
-  order_by?: unknown;
+  order_by?: RankBy;
 
   /**
    * Body param: How to rank the documents in the namespace.
