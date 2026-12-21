@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.16.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.15.0...v2.16.0) (2026-12-21)
+
+
+### Features
+
+* docs: add an error responses page ([0d1e307](https://github.com/turbopuffer/turbopuffer-typescript/commit/0d1e3076dca3a66eb1ae4f218a96870b8dcad69a))
+* spec: add order_by as an alias of rank_by ([a4f5139](https://github.com/turbopuffer/turbopuffer-typescript/commit/a4f5139634ee6e878498d85a9d5847862697752c))
+* support aggregate expressions and all aggregate functions ([#253](https://github.com/turbopuffer/turbopuffer-typescript/issues/253)) ([cc7439a](https://github.com/turbopuffer/turbopuffer-typescript/commit/cc7439aca80a3164ea0a81053e462275005b026d))
+* tpuf-engine: report percentage progress in `copy_from_namespace` ([8a7e125](https://github.com/turbopuffer/turbopuffer-typescript/commit/8a7e1256a16abfae340cf6d0b744ce204ce26150))
+* type `order_by` as `RankBy` ([#254](https://github.com/turbopuffer/turbopuffer-typescript/issues/254)) ([da5d478](https://github.com/turbopuffer/turbopuffer-typescript/commit/da5d478c6c0aa6acc5c720353a5bad1c30e6eb41))
+
 ## [2.15.0](https://github.com/turbopuffer/turbopuffer-typescript/compare/v2.14.0...v2.15.0) (2026-12-15)
 
 
