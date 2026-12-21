@@ -805,6 +805,12 @@ export interface Limit {
   total: number;
 
   /**
+   * Maximum vector distance for returned results (inclusive). Only for vector
+   * `rank_by`.
+   */
+  max_distance?: number;
+
+  /**
    * Limits the number of documents with the same value for a set of attributes (the
    * "limit key") that can appear in the results.
    */
@@ -1855,6 +1861,11 @@ export interface NamespaceExplainQueryParams {
   offset?: number;
 
   /**
+   * Body param: Alias of `rank_by`. Only one of the two can be set.
+   */
+  order_by?: unknown;
+
+  /**
    * Body param: How to rank the documents in the namespace.
    */
   rank_by?: RankBy;
@@ -2010,6 +2021,11 @@ export namespace NamespaceMultiQueryParams {
     offset?: number;
 
     /**
+     * Alias of `rank_by`. Only one of the two can be set.
+     */
+    order_by?: unknown;
+
+    /**
      * How to rank the documents in the namespace.
      */
     rank_by?: RankBy;
@@ -2114,6 +2130,11 @@ export interface NamespaceQueryParams {
    * in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
    */
   offset?: number;
+
+  /**
+   * Body param: Alias of `rank_by`. Only one of the two can be set.
+   */
+  order_by?: unknown;
 
   /**
    * Body param: How to rank the documents in the namespace.
