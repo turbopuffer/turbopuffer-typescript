@@ -104,6 +104,7 @@ describe('resource namespaces', () => {
       include_attributes: true,
       limit: 0,
       offset: 0,
+      order_by: {},
       rank_by: {},
       top_k: 0,
       vector_encoding: 'float',
@@ -171,6 +172,7 @@ describe('resource namespaces', () => {
           include_attributes: true,
           limit: 0,
           offset: 0,
+          order_by: {},
           rank_by: {},
           top_k: 0,
         },
@@ -226,6 +228,7 @@ describe('resource namespaces', () => {
       include_attributes: true,
       limit: 0,
       offset: 0,
+      order_by: {},
       rank_by: {},
       rerank_by: {
         attribute: 'attribute',
