@@ -10,7 +10,7 @@ export type NamespaceSummariesNamespacePage = NamespacePage<NamespaceSummary>;
  */
 export interface NamespaceSummary {
   /**
-   * The namespace ID.
+   * The name of the namespace.
    */
   id: string;
 }

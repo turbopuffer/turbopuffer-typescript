@@ -390,6 +390,29 @@ const client = new Turbopuffer({
 });
 ```
 
+### Vector encoding
+
+Writes send dense vectors as base64-encoded little-endian `f32`s, which is smaller and faster to parse than JSON arrays of numbers. This applies to upserts, for `vector` and for any attribute the write's `schema` gives an `ann` index. Vectors can be passed as arrays of numbers or as a `Float32Array` (or another typed array).
+
+Queries return vectors as arrays of numbers by default. Pass `vector_encoding: 'base64'` to get them as base64 strings encoded in the vector's own type, and decode them with `decodeVector`:
+
+```ts
+import Turbopuffer, { decodeVector } from '@turbopuffer/turbopuffer';
+
+const ns = new Turbopuffer().namespace('example');
+
+await ns.write({ upsert_rows: [{ id: 1, vector: new Float32Array([0.1, 0.2]) }] });
+
+const result = await ns.query({
+  rank_by: ['vector', 'ANN', [0.1, 0.2]],
+  top_k: 10,
+  include_attributes: ['vector'],
+  vector_encoding: 'base64',
+});
+// Pass 'f16' or 'i8' as the second argument for vectors of those types.
+const vector: Float32Array = decodeVector(result.rows![0]!.vector!);
+```
+
 ### Client telemetry
 
 The client can report its own request timings to turbopuffer to help diagnose latency between your application and the API. Telemetry is disabled by default. To enable it, set the `TURBOPUFFER_TELEMETRY` environment variable to `1`, or pass `telemetry: true`:
