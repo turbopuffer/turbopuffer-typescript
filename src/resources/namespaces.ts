@@ -1834,6 +1834,11 @@ export interface NamespaceExplainQueryParams {
   offset?: number;
 
   /**
+   * Body param: Alias of `rank_by`. Only one of the two can be set.
+   */
+  order_by?: unknown;
+
+  /**
    * Body param: How to rank the documents in the namespace.
    */
   rank_by?: unknown;
@@ -1989,6 +1994,11 @@ export namespace NamespaceMultiQueryParams {
     offset?: number;
 
     /**
+     * Alias of `rank_by`. Only one of the two can be set.
+     */
+    order_by?: unknown;
+
+    /**
      * How to rank the documents in the namespace.
      */
     rank_by?: unknown;
@@ -2093,6 +2103,11 @@ export interface NamespaceQueryParams {
    * in v2 queries with an explicit `rank_by` and `top_k` or `limit`.
    */
   offset?: number;
+
+  /**
+   * Body param: Alias of `rank_by`. Only one of the two can be set.
+   */
+  order_by?: unknown;
 
   /**
    * Body param: How to rank the documents in the namespace.
